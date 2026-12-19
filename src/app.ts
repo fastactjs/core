@@ -37,12 +37,10 @@ export class App {
 
   async start(): Promise<void> {
     if (this.#options.runServer === false) {
-      // prettier-ignore
       console.log(`${colorTag.WARN} Standalone context initialized (CLI mode)`);
       return;
     }
 
-    // Защита для TypeScript (хотя при runServer !== false сервер точно есть)
     if (!this.#server) return;
 
     const host = this.#options.host ?? DEFAULT_SERVER_HOST;
@@ -58,7 +56,7 @@ export class App {
     }
   }
 
-  async close(): Promise<void> {
+  async close(exitCode?: number): Promise<void> {
     //if (this.container?.dispose) await this.container.dispose();
 
     await this.stopServer();
@@ -66,7 +64,7 @@ export class App {
     if (this.#options.runServer !== false) return;
 
     console.log(`${colorTag.INFO} Standalone application stopped`);
-    process.exit(0);
+    process.exit(exitCode ?? process.exitCode ?? 0);
   }
 
   private async stopServer(): Promise<void> {

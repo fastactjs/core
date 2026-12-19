@@ -1,19 +1,16 @@
-import { FastifyPluginAsync } from 'fastify';
+import type { FastifyPluginAsync } from 'fastify';
+import type { ContainerInstance } from '../di/types.js';
 
-// Расширяем интерфейс Fastify, чтобы контейнер был под рукой
 declare module 'fastify' {
   interface FastifyInstance {
-    container: Container;
+    container: ContainerInstance;
   }
 }
 
-export const fastactPlugin: FastifyPluginAsync<{ builder: ContainerBuilder }> = async (fastify, options) => {
-  const container = options.builder.build();
-  
+export const fastactPlugin: FastifyPluginAsync<{
+  container: ContainerInstance;
+}> = async (fastify, options) => {
+  const { container } = options;
+
   fastify.decorate('container', container);
-  
-  // При закрытии сервера Fastify — тушим соединения в контейнере
-  fastify.addHook('onClose', async () => {
-    await container.dispose();
-  });
 };

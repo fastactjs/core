@@ -2,7 +2,7 @@ import { type InjectionToken } from './types.js';
 
 export * from './types.js';
 export * from './container.js';
-export * from './container-builder.js';
+export * from './container-loader.js';
 export * from './fastify-plugin.js';
 
 /**

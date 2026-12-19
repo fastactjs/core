@@ -11,8 +11,11 @@ import type { ContainerInstance } from './di/index.js';
 export interface Application {
   getContainer(): ContainerInstance;
   getServer(): FastifyInstance;
-  /** Close the application. */
-  close(): Promise<void>;
+  /**
+   * Close the application.
+   * @param exitCode Optional exit code to use when closing the application.
+   */
+  close(exitCode?: number): Promise<void>;
 }
 /** 
 export interface ApplicationOptions<
