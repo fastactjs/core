@@ -1,10 +1,12 @@
 # ⚡ FastAct — Backend Without the Bullsh\*t.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **FastAct** is a lightweight, ultra-fast backend framework for Node.js built with **TypeScript** and **Fastify**.
 
 It is designed for engineers who are tired of bloated enterprise monsters, endless decorators, heavy reflection magic, and overwhelming boilerplate. **FastAct** brings back the joy of writing clean, predictable, and rock-solid server-side code.
 
-[Documentation (Coming Soon)] • [CLI Utility: fac] • [Community]
+[Documentation](https://fastact.dev) • [CLI Utility: fac] • [Community]
 
 ---
 
@@ -12,7 +14,7 @@ It is designed for engineers who are tired of bloated enterprise monsters, endle
 
 ### 🚫 No Decorator Pollution
 
-Forget about `@Injectable()`, `@Inject()`, or `@Module()`. Your code should be pure TypeScript. FastAct uses an explicit, declarative, and fluent API for building dependencies, which plays perfectly with native tools and unit tests.
+Forget about `@Injectable()`, `@Inject()`, or `@Module()`. Your code should be pure TypeScript. FastAct uses an explicit, declarative API for registering dependencies, which plays perfectly with native tools and unit tests.
 
 ### 🛡 Symbol-Driven IoC Container
 
@@ -42,17 +44,21 @@ export const AUTH_DI = {
 };
 ```
 
-### 2. Register Dependencies Cleanly (Fluent API)
+### 2. Register Dependencies Declaratively
 
 ```typescript
 // src/modules/auth/auth.module.ts
 import { AUTH_DI } from './auth.tokens';
 import { AuthService } from './auth.service';
-import type { ContainerBuilder } from '@fastactjs/core';
+import type { Provider } from '@fastactjs/core';
 
-export async function createContainerModule(builder: ContainerBuilder) {
-  // Simple, elegant, and instantly readable for developers worldwide
-  builder.add(AUTH_DI.AuthService).asClass(AuthService).singleton();
+export function createContainerModule(): Provider[] {
+  return [
+    {
+      provide: AUTH_DI.AuthService,
+      useClass: AuthService,
+    },
+  ];
 }
 ```
 
@@ -93,6 +99,14 @@ Manage your FastAct applications with our sharp and blunt console utility — `f
 ```
 
 ---
+
+## Support / Sponsoring
+
+FastAct is open source and supported by the community. If the project helps you, consider supporting its development:
+
+- Boosty: `https://boosty.to/YOUR_USERNAME`
+- Paddle: `https://paddle.com/YOUR_LINK`
+- Tribute: `https://tribute.to/YOUR_USERNAME`
 
 ## 🌏 Join the Movement
 

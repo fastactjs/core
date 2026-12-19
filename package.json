@@ -1,13 +1,22 @@
 {
   "name": "@fastact/core",
-  "version": "0.3.0-dev",
+  "version": "0.3.2-dev",
   "description": "A fantastic, vanilla-flavored web framework core powered by Fastify. Built for JS purists: strictly 0 decorators, 0 reflect-metadata magic, and 100% predictable asynchronous flow.",
   "license": "MIT",
   "author": "Igor Bezlepkin",
+  "homepage": "https://fastact.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fastactjs/core.git"
   },
+  "bugs": {
+    "url": "https://github.com/fastactjs/core/issues"
+  },
+  "funding": [
+    "https://boosty.to/YOUR_USERNAME",
+    "https://paddle.com/YOUR_LINK",
+    "https://tribute.to/YOUR_USERNAME"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

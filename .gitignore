@@ -3,6 +3,7 @@ node_modules
 archive
 docs
 TODO.md
+.notes
 
 # OS / editor
 .DS_Store
